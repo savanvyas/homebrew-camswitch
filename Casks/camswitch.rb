@@ -1,6 +1,6 @@
 cask "camswitch" do
-  version "1.0,49"
-  sha256 "0736eb67582d1f4c52ea18b8ab6cad2206c50ff3f0e95fda3a9c2f1d3acb0ab5"
+  version "1.0,111"
+  sha256 "a774fa18ea67774fd2148cdf2f0edf21a7d2f6a1c0624c96638ebc402c528715"
 
   url "https://download.camswitch.app/CamSwitch-#{version.csv.first}-#{version.csv.second}.dmg"
   name "CamSwitch"
@@ -8,11 +8,9 @@ cask "camswitch" do
   homepage "https://camswitch.app/"
 
   livecheck do
-    url "https://camswitch.app/release-config.js"
-    regex(%r{downloadUrl:\s*"https://download\.camswitch\.app/CamSwitch-(\d+(?:\.\d+)+)-(\d+)\.dmg}i)
-    strategy :page_match do |page, regex|
-      match = page.match(regex)
-      "#{match[1]},#{match[2]}" if match
+    url "https://camswitch.app/version.json"
+    strategy :json do |json|
+      "#{json["version"]},#{json["build"]}"
     end
   end
 
