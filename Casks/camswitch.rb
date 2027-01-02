@@ -1,6 +1,6 @@
 cask "camswitch" do
-  version "1.0,111"
-  sha256 "a774fa18ea67774fd2148cdf2f0edf21a7d2f6a1c0624c96638ebc402c528715"
+  version "1.0,128"
+  sha256 "a9876257013252fcb369d81f26a3dff8bea75fc2b253386b5100e173dba34bfe"
 
   url "https://download.camswitch.app/CamSwitch-#{version.csv.first}-#{version.csv.second}.dmg"
   name "CamSwitch"
